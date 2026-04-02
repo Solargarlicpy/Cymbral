@@ -1,0 +1,48 @@
+INCIDENT RESPONSE REPORT - DRAFT
+Case ID: IR-2024-0047
+Prepared by: SecureOps IR Team
+Date: March 15, 2024
+
+EXECUTIVE SUMMARY
+
+On March 10, 2024, at approximately 2:14 AM EST, an adversary initiated a brute force
+attack against the corporate VPN gateway. The attacker successfully authenticated at
+2:47 AM after approximately 200 failed attempts.
+
+TIMELINE OF EVENTS
+
+At 2:14 AM, the perimeter firewall logged 214 failed SSH and RDP authentication attempts
+originating from IP address 198.51.100.45, targeting the service account "svc_backup".
+
+By 2:47 AM, the attacker obtained valid credentials, likely through credential stuffing
+using a leaked database. The successful login was recorded in the Active Directory audit log.
+
+At 3:15 AM, the attacker performed lateral movement using PsExec, pivoting from WKSTN-042
+to the Domain Controller (DC-01). This was detected by the EDR solution but the alert
+was not triaged in time.
+
+Between 3:30 AM and 3:55 AM, the threat actor ran several reconnaissance commands
+including "net group 'Domain Admins'" and "nltest /domain_trusts". At 3:44 AM, a
+Mimikatz-like tool was used to extract credentials from LSASS memory on DC-01.
+
+At 4:02 AM, ransomware payload (identified as BlackCat/ALPHV variant) was deployed
+across the network. Within 90 seconds, 47,000 files on the Finance file server were
+encrypted with the extension ".alphv_enc".
+
+At 4:03 AM, a 4.2 GB archive was exfiltrated to a command-and-control server at
+198.51.100.77 over HTTPS (port 443). The data appears to contain sensitive financial
+records and employee PII.
+
+The security team was alerted at 6:30 AM when staff arriving at the office discovered
+encrypted files. Incident response was formally engaged at 6:45 AM.
+
+At 7:15 AM, the affected network segment was isolated. By 9:00 AM on March 10, backups
+were verified and a recovery plan was initiated.
+
+INDICATORS OF COMPROMISE
+
+- Source IP: 198.51.100.45 (initial access)
+- C2 IP: 198.51.100.77 (exfiltration endpoint)
+- Malware hash: 4a5d3b8f9c1e2f7a6b0d4c8e3f1a9b2d
+- Ransomware extension: .alphv_enc
+- Affected accounts: svc_backup, admin@corp.local

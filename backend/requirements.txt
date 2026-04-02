@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+sqlalchemy[asyncio]
+aiosqlite
+pydantic
+anthropic
+spacy
+pdfplumber
+python-docx
+python-multipart
+dateparser
+reportlab
+python-dotenv

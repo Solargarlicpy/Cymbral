@@ -1,0 +1,9 @@
+timestamp,alert_type,host,severity,description
+2024-03-10 02:14:33,Brute Force Login,WKSTN-042,high,Multiple failed login attempts detected from 198.51.100.45 against domain admin account
+2024-03-10 02:47:11,Successful Auth After Brute Force,WKSTN-042,critical,Successful login following brute force - account: admin@corp.local
+2024-03-10 03:15:22,Lateral Movement,DC-01,critical,PsExec execution detected from WKSTN-042 to Domain Controller DC-01
+2024-03-10 03:44:09,Credential Dump,DC-01,critical,LSASS memory dump attempt detected - possible Mimikatz activity
+2024-03-10 04:02:55,Ransomware Detonation,FILE-SRV-01,critical,Mass file encryption activity detected across network share \\FILE-SRV-01\Finance
+2024-03-10 04:03:41,Data Exfiltration,EDGE-FW,high,Large outbound data transfer (4.2 GB) to 198.51.100.77 on port 443
+2024-03-10 06:30:00,IR Team Engaged,CORP-HQ,low,Incident response team notified and on-site investigation began
+2024-03-10 07:15:00,Containment,NET-SWITCH,medium,Affected network segment isolated from corporate LAN
